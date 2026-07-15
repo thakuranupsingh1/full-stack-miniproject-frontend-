@@ -2,6 +2,10 @@
  * API client library to communicate with the local backend
  */
 
+const API_BASE_URL = import.meta.env.DEV 
+  ? '' 
+  : 'https://fullstack-miniproject-backend.onrender.com';
+
 // Helper to make fetch calls and handle JSON responses
 async function request(url, options = {}) {
   const headers = {
@@ -9,7 +13,7 @@ async function request(url, options = {}) {
     ...(options.headers || {})
   };
 
-  const response = await fetch(url, {
+  const response = await fetch(`${API_BASE_URL}${url}`, {
     ...options,
     headers
   });
